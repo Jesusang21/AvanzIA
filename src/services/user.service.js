@@ -5,7 +5,7 @@ import { createToken } from "./token/token.service.js";
 
 export function registerUserService(body) {
     let { email, name, username, password } = body
-    // password = bcrypt.hash(password, saltRounds)
+    password = bcrypt.hash(password, saltRounds)
 
     return userModel.registerUserModel(email, name, username, password)
 }
