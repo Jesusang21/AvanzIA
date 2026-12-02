@@ -3,6 +3,7 @@ import * as userModel from "../models/user.model.js";
 import bcrypt from "bcrypt"
 import { createToken } from "./token/token.service.js";
 
+const saltRounds = 10
 export async function registerUserService(body) {
     let { email, name, username, password } = body
     password = await bcrypt.hash(password, saltRounds)
