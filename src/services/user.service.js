@@ -17,7 +17,7 @@ export async function loginService(req) {
     if (user) {
         const userData = {
             name: user.name,
-            username: user.name,
+            username: user.username,
             email: user.email,
         }
         const pass = await bcrypt.compare(password, user.password);
